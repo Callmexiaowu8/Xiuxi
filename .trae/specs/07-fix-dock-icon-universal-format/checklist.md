@@ -1,0 +1,8 @@
+- [x] AppIcon.icns 包含所有 10 个图标尺寸（16/32/128/256/512 及 @2x）
+- [x] Info.plist 包含 CFBundleIconFile=AppIcon 和 CFBundleIconName=AppIcon
+- [x] LSUIElement = false
+- [x] AppIcon.appiconset 已删除（避免 actool 生成不完整 icns）
+- [x] ASSETCATALOG_COMPILER_APPICON_NAME 已从构建设置移除
+- [x] INFOPLIST_FILE 指向 Xiuxi/Info.plist
+- [x] Info.plist 不被复制到 Resources 目录
+- [x] 项目编译零错误

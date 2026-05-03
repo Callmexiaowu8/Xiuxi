@@ -1,0 +1,7 @@
+- [x] triggerBreakNow() 支持暂停状态调用（isFocusing || isPaused）
+- [x] 暂停状态下点击"立刻休息"可进入休息阶段
+- [x] 休息结束后自动开始新的专注循环
+- [x] Popover 中"打开主窗口"和"退出"按钮在同一行
+- [x] project.pbxproj 中 INFOPLIST_KEY_LSUIElement = NO（Debug 和 Release）
+- [x] Dock 中正确显示应用图标
+- [x] 项目编译零错误

@@ -1,0 +1,10 @@
+- [x] 应用图标使用天蓝色基调
+- [x] Dock 中正确显示应用图标
+- [x] 休息结束后 Overlay 立即消失（无渐变动画）
+- [x] OverlayManager.hideAnimated() 方法已移除
+- [x] StateMachine 中无 hideAnimated 调用
+- [x] Popover 包含"屏幕常亮"Toggle 开关
+- [x] Popover 屏幕常亮 Toggle 与 SettingsStore.keepAwake 双向绑定
+- [x] Popover 排版美化（间距、图标、按钮风格统一）
+- [x] 主窗口通用标签页排版美化
+- [x] 项目编译零错误

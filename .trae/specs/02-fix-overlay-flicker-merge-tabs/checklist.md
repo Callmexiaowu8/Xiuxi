@@ -1,0 +1,14 @@
+- [x] OverlayView 接收 StateMachine 引用而非 remainingTime 参数
+- [x] OverlayView 内部使用 TimelineView 驱动倒计时更新
+- [x] OverlayView 时间格式为 MM:SS（含前导零）
+- [x] OverlayManager.updateRemainingTime() 方法已移除
+- [x] OverlayManager.show() 传入 StateMachine 引用
+- [x] MenuBarController 中 updateOverlayTime() 已移除
+- [x] 休息阶段 Overlay 无闪烁
+- [x] MainWindowView "时间配置"与"行为设置"合并为"通用"标签页
+- [x] 专注时长支持 TextField 直接输入分钟数
+- [x] 休息时长支持 TextField 直接输入秒数
+- [x] TextField 输入值被钳制到有效范围
+- [x] MainWindowView 共 3 个标签页（通用/显示设置/调试信息）
+- [x] AppIcon.appiconset 包含图标文件
+- [x] 项目编译零错误

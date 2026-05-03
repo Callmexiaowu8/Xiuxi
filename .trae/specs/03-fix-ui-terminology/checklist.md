@@ -1,0 +1,18 @@
+- [x] 菜单栏 StatusItem 使用固定宽度（非 variableLength）
+- [x] 菜单栏时间格式为 MM:SS（含前导零，如 04:09）
+- [x] 菜单栏使用等宽字体（monospaced）
+- [x] 时间从 10:00 变为 9:59 时菜单栏无抖动
+- [x] Popover 在点击外部区域时自动关闭（.transient 行为生效）
+- [x] Popover 显示/隐藏有日志记录
+- [x] 打开主窗口时 Dock 显示应用图标（activationPolicy = .regular）
+- [x] 关闭主窗口时 Dock 图标消失（activationPolicy = .accessory）
+- [x] activationPolicy 切换有日志记录
+- [x] Overlay 进入休息阶段有 2~3 秒 fade-in 渐变动画
+- [x] Overlay 退出休息阶段有 fade-out 渐变动画
+- [x] Overlay 动画可被用户操作中断（点击跳过立即消失）
+- [x] Overlay 显示/隐藏有日志记录
+- [x] `immediateBreak` 方法已重命名为 `triggerBreakNow`
+- [x] 全局搜索 `immediateBreak` 无残留
+- [x] PopoverView 按钮文本为"立刻进入休息"
+- [x] Logger 新增 `uiEvent` 方法
+- [x] 项目编译零错误零警告

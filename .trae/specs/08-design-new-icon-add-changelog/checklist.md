@@ -1,0 +1,6 @@
+- [x] 新 App Icon 为 1024x1024 柔和天蓝渐变 + 圆形进度环 + 中心点
+- [x] AppIcon.icns 包含全部 10 个尺寸
+- [x] CHANGELOG.md 存在于项目根目录
+- [x] CHANGELOG.md 包含所有历史修改记录（8 条）
+- [x] .trae/specs 目录使用顺序编号前缀（01- 到 08-）
+- [x] 项目编译零错误

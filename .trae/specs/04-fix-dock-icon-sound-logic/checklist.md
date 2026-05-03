@@ -1,0 +1,8 @@
+- [x] AppIcon.appiconset/Contents.json 包含 macOS 全部图标尺寸条目
+- [x] 所有图标文件格式正确（PNG，无 alpha 通道）
+- [x] Dock 中正确显示应用图标（非空白占位符）
+- [x] 专注时间自然结束时（focusing→resting）不播放音效
+- [x] 休息时间自然结束时（resting→focusing）播放音效
+- [x] 用户手动跳过休息时不播放音效
+- [x] checkAutoTransition() 中 case .focusing 分支无 playBreakEndSound() 调用
+- [x] 项目编译零错误
