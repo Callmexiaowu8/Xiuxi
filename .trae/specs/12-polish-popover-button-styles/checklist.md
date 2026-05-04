@@ -1,0 +1,5 @@
+- [x] "继续"按钮为绿色 + play.fill 图标
+- [x] "暂停"按钮为橙色 + pause.fill 图标
+- [x] "休息"按钮为蓝色 + cup.and.saucer.fill 图标
+- [x] 按钮高度 48pt，布局美观
+- [x] 项目编译零错误

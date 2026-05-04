@@ -1,0 +1,8 @@
+- [x] CountdownRingView 支持 subtitle 参数，在时间文字下方显示
+- [x] "保持常亮"改为图标按钮（sun.max / sun.min）
+- [x] "进入主窗口"改为"设置"（gearshape 图标）
+- [x] "设置"和"退出应用"按钮大小统一（32x32, 18pt）
+- [x] "已暂停"/"保持专注"/"休息中"文字在圆环内、时间文字下方
+- [x] 底部操作按钮更大更醒目（height: 44）
+- [x] 菜单栏与 Popover 时间同步（对齐整秒 Timer + TimelineView.periodic）
+- [x] 项目编译零错误

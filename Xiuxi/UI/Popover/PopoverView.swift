@@ -3,6 +3,8 @@ import SwiftUI
 struct PopoverView: View {
     let stateMachine: StateMachine
 
+    @State private var keepAwake: Bool = SettingsStore.shared.keepAwake
+
     private var remainingText: String {
         let remaining = stateMachine.timerEngine.remainingTime(for: stateMachine.currentState)
         let minutes = Int(remaining) / 60
@@ -10,91 +12,124 @@ struct PopoverView: View {
         return String(format: "%02d:%02d", minutes, seconds)
     }
 
-    private var stateLabel: String {
+    private var subtitleText: String? {
         switch stateMachine.currentState {
-        case .focusing: return "🍅 专注中"
-        case .resting: return "☕ 休息中"
-        case .paused: return "⏸ 已暂停"
+        case .focusing: return "保持专注"
+        case .resting: return "休息中"
+        case .paused: return "已暂停"
         }
     }
 
+    private var ringProgress: Double {
+        let remaining = stateMachine.timerEngine.remainingTime(for: stateMachine.currentState)
+        let total = stateMachine.timerEngine.duration(for: stateMachine.currentState)
+        guard total > 0 else { return 0 }
+        return max(0, min(1, remaining / total))
+    }
+
     var body: some View {
-        VStack(spacing: 12) {
-            Text(stateLabel)
-                .font(.title3.bold())
+        VStack(spacing: 0) {
+            HStack {
+                Button {
+                    keepAwake.toggle()
+                    SettingsStore.shared.keepAwake = keepAwake
+                    stateMachine.powerManager.update(keepAwake: keepAwake)
+                } label: {
+                    Image(systemName: keepAwake ? "sun.max" : "sun.min")
+                        .font(.system(size: 18))
+                        .foregroundColor(keepAwake ? .accentColor : .secondary)
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(.plain)
 
-            TimelineView(.periodic(from: .now, by: 1)) { _ in
-                Text(remainingText)
-                    .font(.system(size: 40, weight: .thin, design: .monospaced))
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 20)
-                    .background(.quaternary, in: RoundedRectangle(cornerRadius: 10))
+                Spacer()
+
+                HStack(spacing: 12) {
+                    Button {
+                        NotificationCenter.default.post(name: .openMainWindow, object: nil)
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .font(.system(size: 18))
+                            .foregroundColor(.primary)
+                            .frame(width: 32, height: 32)
+                    }
+                    .buttonStyle(.plain)
+
+                    Button {
+                        NSApplication.shared.terminate(nil)
+                    } label: {
+                        Image(systemName: "power")
+                            .font(.system(size: 18))
+                            .foregroundColor(.red.opacity(0.7))
+                            .frame(width: 32, height: 32)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
 
-            Divider()
+            VStack(spacing: 4) {
+                TimelineView(.periodic(from: .now, by: 1)) { _ in
+                    CountdownRingView(progress: ringProgress, timeText: remainingText, subtitle: subtitleText)
+                        .frame(width: 200, height: 200)
+                }
+            }
+            .padding(.vertical, 8)
 
-            if stateMachine.currentState.isPaused {
-                HStack(spacing: 10) {
-                    Button("继续") {
+            HStack(spacing: 12) {
+                if stateMachine.currentState.isPaused {
+                    Button {
                         stateMachine.resume()
+                    } label: {
+                        Label("继续", systemImage: "play.fill")
+                            .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity)
+                    .tint(.green)
+                    .controlSize(.large)
+                    .frame(height: 48)
 
-                    Button("立刻休息") {
+                    Button {
                         stateMachine.triggerBreakNow()
+                    } label: {
+                        Label("休息", systemImage: "cup.and.saucer.fill")
+                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
-                    .frame(maxWidth: .infinity)
-                }
-            } else if stateMachine.currentState.isFocusing {
-                HStack(spacing: 10) {
-                    Button("暂停") {
+                    .buttonStyle(.borderedProminent)
+                    .tint(.blue)
+                    .controlSize(.large)
+                    .frame(height: 48)
+                    .disabled(!stateMachine.currentState.isFocusing && !stateMachine.currentState.isPaused)
+                } else {
+                    Button {
                         stateMachine.pause()
+                    } label: {
+                        Label("暂停", systemImage: "pause.fill")
+                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.orange)
+                    .controlSize(.large)
+                    .frame(height: 48)
 
-                    Button("立刻休息") {
+                    Button {
                         stateMachine.triggerBreakNow()
+                    } label: {
+                        Label("休息", systemImage: "cup.and.saucer.fill")
+                            .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.bordered)
-                    .frame(maxWidth: .infinity)
+                    .buttonStyle(.borderedProminent)
+                    .tint(.blue)
+                    .controlSize(.large)
+                    .frame(height: 48)
+                    .disabled(!stateMachine.currentState.isFocusing && !stateMachine.currentState.isPaused)
                 }
-            } else {
-                Button("暂停") {
-                    stateMachine.pause()
-                }
-                .buttonStyle(.bordered)
-                .frame(maxWidth: .infinity)
             }
-
-            Toggle("屏幕常亮", isOn: Binding(
-                get: { SettingsStore.shared.keepAwake },
-                set: { newValue in
-                    SettingsStore.shared.keepAwake = newValue
-                    stateMachine.powerManager.update(keepAwake: newValue)
-                }
-            ))
-
-            Divider()
-
-            HStack(spacing: 10) {
-                Button("打开主窗口") {
-                    NotificationCenter.default.post(name: .openMainWindow, object: nil)
-                }
-                .buttonStyle(.bordered)
-                .frame(maxWidth: .infinity)
-
-                Button("退出") {
-                    NSApplication.shared.terminate(nil)
-                }
-                .buttonStyle(.bordered)
-                .foregroundColor(.secondary)
-                .frame(maxWidth: .infinity)
-            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 16)
         }
-        .padding()
         .frame(width: 280)
     }
 }

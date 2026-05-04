@@ -21,7 +21,7 @@ class MenuBarController {
         button.target = self
 
         popover = NSPopover()
-        popover.contentSize = NSSize(width: 280, height: 330)
+        popover.contentSize = NSSize(width: 280, height: 420)
         popover.behavior = .transient
 
         if let sm = stateMachine {
@@ -68,26 +68,69 @@ class MenuBarController {
     }
 
     private func startUpdateTimer() {
-        updateTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+        let now = Date()
+        let fractionalSeconds = now.timeIntervalSince1970.truncatingRemainder(dividingBy: 1.0)
+        let delay = 1.0 - fractionalSeconds
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
             self?.updateStatusTitle()
             self?.stateMachine?.checkAutoTransition()
+            self?.updateTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+                self?.updateStatusTitle()
+                self?.stateMachine?.checkAutoTransition()
+            }
         }
+    }
+
+    private func drawRingImage(progress: CGFloat, isDarkMode: Bool) -> NSImage {
+        let size = NSSize(width: 18, height: 18)
+        let image = NSImage(size: size)
+        image.lockFocus()
+
+        let bounds = NSRect(origin: .zero, size: size)
+        let center = NSPoint(x: bounds.midX, y: bounds.midY)
+        let radius = min(bounds.width, bounds.height) / 2 - 2
+        let lineWidth: CGFloat = 2.5
+
+        let trackColor = isDarkMode ? NSColor(white: 0.3, alpha: 1.0) : NSColor(white: 0.85, alpha: 1.0)
+        let trackPath = NSBezierPath()
+        trackPath.appendArc(withCenter: center, radius: radius, startAngle: 0, endAngle: 360)
+        trackColor.setStroke()
+        trackPath.lineWidth = lineWidth
+        trackPath.stroke()
+
+        let progressColor = NSColor(red: 0.365, green: 0.745, blue: 0.486, alpha: 1.0)
+        let progressPath = NSBezierPath()
+        let startAngle: CGFloat = 90
+        let endAngle = startAngle - (360 * progress)
+        progressPath.appendArc(withCenter: center, radius: radius, startAngle: startAngle, endAngle: endAngle, clockwise: true)
+        progressColor.setStroke()
+        progressPath.lineWidth = lineWidth
+        progressPath.lineCapStyle = .round
+        progressPath.stroke()
+
+        image.unlockFocus()
+        return image
     }
 
     private func updateStatusTitle() {
         guard let sm = stateMachine else { return }
         let remaining = sm.timerEngine.remainingTime(for: sm.currentState)
+        let total = sm.timerEngine.duration(for: sm.currentState)
         let minutes = Int(remaining) / 60
         let seconds = Int(remaining) % 60
         let timeStr = String(format: "%02d:%02d", minutes, seconds)
 
-        switch sm.currentState {
-        case .focusing:
-            statusItem.button?.title = "🍅 \(timeStr)"
-        case .resting:
-            statusItem.button?.title = "☕ \(timeStr)"
-        case .paused:
-            statusItem.button?.title = "⏸ 暂停"
+        let appearance = NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua])
+        let isDarkMode = appearance == .darkAqua
+
+        let progress = total > 0 ? CGFloat(1.0 - remaining / total) : 0
+        let ringImage = drawRingImage(progress: progress, isDarkMode: isDarkMode)
+
+        if let button = statusItem.button {
+            button.image = ringImage
+            button.imagePosition = .imageLeft
+            button.title = timeStr
         }
     }
 

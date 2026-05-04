@@ -1,0 +1,5 @@
+- [x] 菜单栏使用 button.title 显示内容（非 NSHostingView）
+- [x] 菜单栏完整显示时间内容，不被遮盖
+- [x] 定时器对齐到整秒边界
+- [x] MenuBarStatusView.swift 已删除
+- [x] 项目编译零错误

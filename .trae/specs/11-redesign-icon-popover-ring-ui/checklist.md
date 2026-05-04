@@ -1,0 +1,27 @@
+# Checklist
+
+- [ ] App Icon 使用 Python Pillow 生成 1024x1024 源图（白色渐变背景 + 蓝色圆环 + 中心时钟图标）
+- [ ] AppIcon.iconset 目录包含全部 10 个尺寸的 PNG 文件
+- [ ] AppIcon.icns 文件已更新为新设计
+- [ ] CountdownRingView.swift 组件文件已创建
+- [ ] CountdownRingView 使用 SwiftUI Canvas 绘制蓝色渐变圆环进度条
+- [ ] CountdownRingView 中心显示时钟图标
+- [ ] CountdownRingView 支持动画过渡和动态进度更新
+- [ ] CountdownRingView 支持亮色/暗色模式自适应颜色
+- [ ] PopoverView 采用四段式垂直布局结构
+- [ ] 第一段状态区显示蓝点 + 状态文字（"专注中"/"休息中"/"已暂停"）
+- [ ] 第二段时间显示区显示 48pt 等宽字体时间（MM:SS 格式）
+- [ ] 第三段倒计时圆环区集成 CountdownRingView 组件（120x120pt）
+- [ ] 第四段操作与设置区包含暂停/休息按钮、屏幕常亮 Toggle、主窗口/退出菜单项
+- [ ] Popover 整体宽度为 280pt，padding 和间距合理
+- [ ] Popover 支持亮色模式，所有元素颜色正确
+- [ ] Popover 支持暗色模式，所有元素颜色自适应且可读
+- [ ] 菜单栏显示 "⏱ MM:SS" 格式
+- [ ] 菜单栏时间每秒同步更新，无相位差
+- [ ] xcodebuild 编译零错误零警告
+- [ ] App Icon 在 Dock 中显示正常，视觉风格统一
+- [ ] 倒计时圆环在运行时平滑递减，动画流畅
+- [ ] 暂停/继续/休息按钮功能正常响应
+- [ ] 屏幕常亮开关功能正常工作
+- [ ] 主窗口按钮能打开主界面
+- [ ] 退出按钮能正常退出应用

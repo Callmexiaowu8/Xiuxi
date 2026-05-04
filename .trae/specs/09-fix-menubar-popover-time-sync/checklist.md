@@ -1,0 +1,5 @@
+- [x] MenuBarStatusView 使用 TimelineView(.periodic) 驱动时间显示
+- [x] MenuBarController 不再使用 Timer.scheduledTimer
+- [x] 菜单栏时间与 Popover 时间同步（使用相同的 TimelineView 调度）
+- [x] checkAutoTransition() 由 TimelineView 的 onChange(of: remainingSeconds) 触发
+- [x] 项目编译零错误

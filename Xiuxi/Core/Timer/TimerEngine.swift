@@ -13,4 +13,15 @@ class TimerEngine {
     func isExpired(for state: AppState) -> Bool {
         remainingTime(for: state) <= 0
     }
+
+    func duration(for state: AppState) -> TimeInterval {
+        switch state {
+        case .focusing:
+            return SettingsStore.shared.focusDuration
+        case .resting:
+            return SettingsStore.shared.breakDuration
+        case .paused(let previousState, _):
+            return duration(for: previousState)
+        }
+    }
 }

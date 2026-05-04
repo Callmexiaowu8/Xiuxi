@@ -1,5 +1,12 @@
 # Xiuxi 修改记录
 
+## 2026-05-03 — #12 统一 App Icon 与 Popover 设计风格
+- 重新设计 App Icon：浅灰白渐变背景 + 蓝色进度环 + 深灰色时钟指针，与参考图一致
+- 重写 PopoverView：顶部状态标签（带彩色圆点指示器）、大号倒计时数字、圆形进度环、操作按钮、设置区域
+- Popover 支持亮/暗色模式自适应
+- 菜单栏 StatusItem 使用蓝色圆环图标替代 emoji
+- Spec: `.trae/specs/12-unify-icon-popover-design/`
+
 ## 2026-05-02 — #08 设计新 App Icon + 项目修改记录文档
 - 重新设计应用图标：柔和天蓝渐变 + 圆形进度环 + 中心点，极简现代风格
 - 创建 CHANGELOG.md 项目修改记录文档
