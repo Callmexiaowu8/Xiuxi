@@ -1,0 +1,15 @@
+- [x] P1-1: PopoverView 中 keepAwake 使用 @Bindable 绑定 SettingsStore，不再使用 @State 本地副本
+- [x] P1-2: PopoverView 和 MainWindowView 通过 FocusViewModel 间接操作核心逻辑，不直接调用 StateMachine/SettingsStore/PowerManager
+- [x] P1-3: StateMachine 不直接持有 overlayManager/soundManager/powerManager，通过 delegate 模式通知副作用
+- [x] P1-4: checkAutoTransition() 由 StateMachine 内部 Timer 驱动，不依赖 MenuBarController
+- [x] P1-5: 4 处时间格式化代码统一使用 TimeFormatter.formatRemaining()，无重复逻辑
+- [x] P1-6: AppDelegate 中无 willCloseNotification observer，仅保留 windowWillClose delegate
+- [x] P1-7: drawRingImage 提取为 MenuBarIconRenderer，MenuBarController 不再包含纯渲染逻辑
+- [x] P1-8: FocusApp 中无 Settings scene，应用菜单中无"设置…"菜单项
+- [x] P1-9: OverlayView 跳过按钮点击后立即调用 onSkip()，动画仅用于视觉淡出
+- [x] P1-11: StateMachine.transition(to:) 为 private，外部无法直接调用
+- [x] P1-12: SettingsStore.focusDuration didSet 包含范围钳制 (60...3600)
+- [x] P1-12: SettingsStore.breakDuration didSet 包含范围钳制 (5...300)
+- [x] P0-1: OverlayManager.show() 中 stateMachine 使用 guard let 安全解包
+- [x] 项目完整构建通过，无编译错误
+- [x] 综合修复方案文档中已修复问题标记完成

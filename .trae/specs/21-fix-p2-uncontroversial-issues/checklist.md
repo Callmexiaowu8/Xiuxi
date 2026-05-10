@@ -1,0 +1,24 @@
+- [x] P2-1: MenuBarView.swift 已删除，编译通过，功能无变化
+- [x] P2-3: OverlayView onHide 重复调用已移除，跳过休息后 overlay 正常消失无闪烁
+- [x] P2-4: PopoverView disabled 条件已简化为 `.disabled(isResting)`，三种状态下按钮行为不变
+- [x] P2-5: NSStatusItem 固定宽度 80 已替换为 variableLength，状态栏显示正常
+- [x] P2-7: Color.init(hex:) 已迁移至 Utils/Color+Hex.swift，编译通过
+- [x] P2-8: Color.init(hex:) 已支持 3 位 hex 输入，非法输入触发 assertionFailure
+- [x] P2-9: SettingsStore hasLaunchedBefore 读写风格已统一为 object(forKey:) 模式
+- [x] P2-10: AppDelegate showMainWindow 重复激活逻辑已提取为 activateAndShowWindow 方法
+- [x] P2-11: PopoverView paused 状态下"休息"按钮标签已改为"立即休息"
+- [x] P2-12: resume() 不可达分支已添加 assertionFailure
+- [x] P2-13: OverlayManager.hide() 已添加复用意图注释
+- [x] P2-15: PowerManager activityToken 类型保持 `(any NSObjectProtocol)?`（ProcessInfo.Activity/ActivityToken 在当前 SDK 不可用，已验证）
+- [x] P2-16: OverlayManager.show() 已添加 isVisible 重建行为注释
+- [x] P2-17: StateMachine/AppState/SettingsStore/TimerEngine/PowerManager/SoundManager/FocusViewModel/StateMachineSideEffects/AppSideEffects/TimeFormatter/MenuBarIconRenderer/Color+Hex 公共 API 已添加文档注释
+- [x] P2-18: SettingsStore 各属性 didSet 已添加变更日志
+- [x] P2-19: checkAutoTransition 已添加自动转换原因日志
+- [x] P2-20: MainWindowView Slider+TextField 已提取为 DurationSettingSection 组件
+- [x] P2-21: CountdownRingView textCenter 冗余变量已删除，文字位置正确
+- [x] P2-23: MenuBarController.setup() 已添加 contentViewController 设计选择注释
+- [x] P2-24: StateMachine.init() 已添加 settings 引用和 endTime 不更新注释
+- [x] P2-25: SoundManager 声音名称已提取为初始化参数
+- [x] P2-26: Ring 颜色已实时响应 dark mode 切换
+- [x] 项目编译通过，无错误
+- [x] 综合修复方案文档中已标记已修复的 P2 问题

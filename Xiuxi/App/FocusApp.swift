@@ -8,5 +8,8 @@ struct FocusApp: App {
         Settings {
             EmptyView()
         }
+        .commands {
+            CommandGroup(replacing: .newItem) { }
+        }
     }
 }

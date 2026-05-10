@@ -4,6 +4,7 @@ struct CountdownRingView: View {
     let progress: Double
     let timeText: String
     let subtitle: String?
+    let isPaused: Bool
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -57,10 +58,18 @@ struct CountdownRingView: View {
             clockwise: false
         )
 
-        let gradient = Gradient(colors: [
-            Color(hex: "#5DBE7C"),
-            Color(hex: "#4CAF50")
-        ])
+        let gradient: Gradient
+        if isPaused {
+            gradient = Gradient(colors: [
+                Color(hex: "#F2C94C"),
+                Color(hex: "#F2994A")
+            ])
+        } else {
+            gradient = Gradient(colors: [
+                Color(hex: "#5DBE7C"),
+                Color(hex: "#4CAF50")
+            ])
+        }
 
         context.stroke(
             progressPath,
@@ -99,10 +108,6 @@ struct CountdownRingView: View {
             yOffset = 0
         }
 
-        let textCenter = CGPoint(
-            x: center.x,
-            y: center.y + yOffset - textSize.height / 2 + textSize.height / 2
-        )
         context.draw(resolvedText, at: CGPoint(x: center.x, y: center.y + yOffset))
 
         if let subtitle = subtitle, !subtitle.isEmpty {
@@ -120,27 +125,5 @@ struct CountdownRingView: View {
 
     private var trackColor: Color {
         colorScheme == .dark ? Color(white: 0.2) : Color(white: 0.9)
-    }
-}
-
-extension Color {
-    init(hex: String) {
-        let hex = hex.trimmingCharacters(in: CharacterSet.alphanumerics.inverted)
-        var int: UInt64 = 0
-        Scanner(string: hex).scanHexInt64(&int)
-        let a, r, g, b: UInt64
-        switch hex.count {
-        case 6:
-            (a, r, g, b) = (255, int >> 16, int >> 8 & 0xFF, int & 0xFF)
-        default:
-            (a, r, g, b) = (255, 0, 0, 0)
-        }
-        self.init(
-            .sRGB,
-            red: Double(r) / 255,
-            green: Double(g) / 255,
-            blue: Double(b) / 255,
-            opacity: Double(a) / 255
-        )
     }
 }

@@ -1,0 +1,8 @@
+- [x] 菜单栏圆环与时间文字有适当间距（4pt 右侧空白）
+- [x] 菜单栏字体使用系统默认字体（systemFont, weight: .medium）
+- [x] Popover 圆环运行时为绿色
+- [x] Popover 圆环暂停时为黄色
+- [x] 菜单栏圆环暂停时也为黄色
+- [x] Popover 首次打开正确渲染颜色（needsLayout + layoutSubtreeIfNeeded）
+- [x] 应用启动无空白窗口（Settings scene 替代 WindowGroup）
+- [x] 项目编译零错误

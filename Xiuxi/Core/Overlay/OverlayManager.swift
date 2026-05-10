@@ -10,16 +10,19 @@ class OverlayManager {
     }
 
     func show() {
+        guard let stateMachine = stateMachine else {
+            Logger.systemEvent("OverlayManager: stateMachine is nil, cannot show overlay")
+            return
+        }
         let screens = NSScreen.screens
         for screen in screens {
             let screenId = screenIdentifier(screen)
+            // OverlayView is intentionally recreated on each show() call.
+            // This resets @State isVisible, causing the entrance animation to replay.
             let overlayView = OverlayView(
-                stateMachine: stateMachine!,
+                stateMachine: stateMachine,
                 onSkip: { [weak self] in
                     self?.stateMachine?.skipBreak()
-                },
-                onHide: { [weak self] in
-                    self?.windows[screenId]?.orderOut(nil)
                 },
                 animateIn: true
             )
@@ -36,6 +39,8 @@ class OverlayManager {
         Logger.uiEvent("Overlay shown on \(screens.count) screen(s)")
     }
 
+    // Uses orderOut instead of close to keep windows in memory for reuse,
+    // avoiding the overhead of recreating windows on each show() cycle.
     func hide() {
         for (_, window) in windows {
             window.orderOut(nil)

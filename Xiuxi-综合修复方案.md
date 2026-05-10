@@ -43,56 +43,56 @@
 
 | #    | 问题                                        | 文件                   | 行号 | GLM    | DS      | Kimi    | Qwen | 验证 |
 | ---- | ----------------------------------------- | -------------------- | -- | ------ | ------- | ------- | ---- | -- |
-| P0-1 | OverlayManager.show() 中 stateMachine 强制解包 | OverlayManager.swift | 17 | C-3/P0 | P0-1/P0 | P0-3/P0 | #1   | ✅  |
+| P0-1 | OverlayManager.show() 中 stateMachine 强制解包 ✅已修复 | OverlayManager.swift | 17 | C-3/P0 | P0-1/P0 | P0-3/P0 | #1   | ✅  |
 
 ### P1 — 强烈建议修复
 
 | #     | 问题                                                | 文件                                        | 行号             | GLM        | DS           | Kimi         | Qwen   | 验证 |
 | ----- | ------------------------------------------------- | ----------------------------------------- | -------------- | ---------- | ------------ | ------------ | ------ | -- |
-| P1-1  | PopoverView @State keepAwake 与 SettingsStore 不同步  | PopoverView\.swift                        | 6              | C-1/P0     | P1-1/P1      | P0-1/P0      | #2     | ✅  |
-| P1-2  | View 直接修改 StateMachine/SettingsStore/PowerManager | PopoverView\.swift, MainWindowView\.swift | 多处             | C-5/P1     | P1-3+P1-4/P1 | P1-2+P1-3/P1 | #4+#5  | ✅  |
-| P1-3  | StateMachine 持有 5 个子模块（God Object）                | StateMachine.swift                        | 7-11           | C-7/P1     | —/P1         | P1-7/P1      | #6     | ✅  |
-| P1-4  | Timer 驱动 checkAutoTransition 在 UI 层               | MenuBarController.swift                   | 70-83          | S-6/P1     | P1-5/P1      | P1-4/P1      | #7     | ✅  |
-| P1-5  | 时间格式化逻辑重复 4 处                                     | 4 个文件                                     | 多处             | C-6/P1     | H10/P2       | P1-5/P1      | #9     | ✅  |
-| P1-6  | AppDelegate 窗口关闭双重处理                              | AppDelegate.swift                         | 85-93, 102-106 | C-4/P1     | P2-1/P2      | P0-2+H4/P0   | #3     | ✅  |
-| P1-7  | MenuBarController 职责过重（含 drawRingImage）           | MenuBarController.swift                   | 全局             | C-8+C-9/P1 | P1-2/P1      | —/P1         | —      | ✅  |
-| P1-8  | FocusApp.swift Settings scene 是空壳                 | FocusApp.swift                            | 7-10           | —          | P1-6/🆕      | O1/🆕        | #1(补充) | ✅  |
-| P1-9  | OverlayView 跳过按钮应立即触发状态变更                         | OverlayView\.swift                        | 33-40          | M-3/P1     | P1-10/P1     | P1-6/P1      | #2(两方) | ✅  |
+| P1-1  | PopoverView @State keepAwake 与 SettingsStore 不同步 ✅已修复 | PopoverView\.swift                        | 6              | C-1/P0     | P1-1/P1      | P0-1/P0      | #2     | ✅  |
+| P1-2  | View 直接修改 StateMachine/SettingsStore/PowerManager ✅已修复 | PopoverView\.swift, MainWindowView\.swift | 多处             | C-5/P1     | P1-3+P1-4/P1 | P1-2+P1-3/P1 | #4+#5  | ✅  |
+| P1-3  | StateMachine 持有 5 个子模块（God Object）✅已修复                | StateMachine.swift                        | 7-11           | C-7/P1     | —/P1         | P1-7/P1      | #6     | ✅  |
+| P1-4  | Timer 驱动 checkAutoTransition 在 UI 层 ✅已修复               | MenuBarController.swift                   | 70-83          | S-6/P1     | P1-5/P1      | P1-4/P1      | #7     | ✅  |
+| P1-5  | 时间格式化逻辑重复 4 处 ✅已修复                                     | 4 个文件                                     | 多处             | C-6/P1     | H10/P2       | P1-5/P1      | #9     | ✅  |
+| P1-6  | AppDelegate 窗口关闭双重处理 ⚠️部分修复                              | AppDelegate.swift                         | 85-93, 102-106 | C-4/P1     | P2-1/P2      | P0-2+H4/P0   | #3     | ✅  |
+| P1-7  | MenuBarController 职责过重（含 drawRingImage）✅已修复           | MenuBarController.swift                   | 全局             | C-8+C-9/P1 | P1-2/P1      | —/P1         | —      | ✅  |
+| P1-8  | FocusApp.swift Settings scene 是空壳 ✅已修复                 | FocusApp.swift                            | 7-10           | —          | P1-6/🆕      | O1/🆕        | #1(补充) | ✅  |
+| P1-9  | OverlayView 跳过按钮应立即触发状态变更 ✅已修复                         | OverlayView\.swift                        | 33-40          | M-3/P1     | P1-10/P1     | P1-6/P1      | #2(两方) | ✅  |
 | P1-10 | 缺少单元测试                                            | 项目全局                                      | —              | C-10/P1    | —/提及         | P2-10/P2     | #10    | ✅  |
-| P1-11 | transition() 应改为 private                          | StateMachine.swift                        | 23             | P-4/P1     | —/未提         | M1/P2        | #4(两方) | ✅  |
-| P1-12 | SettingsStore 验证逻辑在 UI 层而非 Model 层                | MainWindowView\.swift                     | 66-73, 89-96   | P-3/P1     | —/未提         | L9/P2        | #3(两方) | ✅  |
+| P1-11 | transition() 应改为 private ✅已修复                          | StateMachine.swift                        | 23             | P-4/P1     | —/未提         | M1/P2        | #4(两方) | ✅  |
+| P1-12 | SettingsStore 验证逻辑在 UI 层而非 Model 层 ✅已修复                | MainWindowView\.swift                     | 66-73, 89-96   | P-3/P1     | —/未提         | L9/P2        | #3(两方) | ✅  |
 
 ### P2 — 优化项
 
-| #     | 问题                                                    | 文件                                       | 行号           | GLM     | DS       | Kimi     | Qwen   | 验证 |
-| ----- | ----------------------------------------------------- | ---------------------------------------- | ------------ | ------- | -------- | -------- | ------ | -- |
-| P2-1  | MenuBarView\.swift 死代码                                | MenuBarView\.swift                       | 全文           | C-2/P2  | P2-6/P2  | P2-1/P2  | #8     | ✅  |
-| P2-2  | globalMonitor 与 .transient 行为冗余                       | MenuBarController.swift                  | 50-61        | P-1/P2  | P1-8/P1  | —/互补     | #1(两方) | ✅  |
-| P2-3  | OverlayView onHide 与 OverlayManager.hide() 重复调用       | OverlayManager.swift, OverlayView\.swift | 22-23, 33-40 | P-2/P2  | —/未提     | —/未提     | —      | ✅  |
-| P2-4  | PopoverView disabled 条件双重否定                           | PopoverView\.swift                       | 104, 127     | P-5/P2  | P2-3/P2  | L6/P2    | #5(两方) | ✅  |
-| P2-5  | NSStatusItem 固定宽度 80                                  | MenuBarController.swift                  | 16           | S-8/P2  | —/排除     | —/未提     | —      | ✅  |
-| P2-6  | OverlayView 入场动画 2.5 秒过长                              | OverlayView\.swift                       | 55           | M-2/P2  | —/未提     | —/未提     | —      | ✅  |
-| P2-7  | Color.init(hex:) 文件位置不当                               | CountdownRingView\.swift                 | 126-145      | S-5/P2  | P1-7/P1  | L8/P2    | #6(两方) | ✅  |
-| P2-8  | Color.init(hex:) 非法输入处理不完整                            | CountdownRingView\.swift                 | 126-145      | S-2/P2  | —/未提     | M4/P2    | #7(两方) | ✅  |
-| P2-9  | SettingsStore hasLaunchedBefore 读写风格不统一               | SettingsStore.swift                      | 48, 52       | S-4/P2  | P1-9/P1  | —/提及     | #8(两方) | ✅  |
-| P2-10 | showMainWindow 两个路径代码重复                               | AppDelegate.swift                        | 64-100       | M-5/P2  | P2-2/P2  | L7/P2    | #9(两方) | ✅  |
-| P2-11 | PopoverView 中"休息"按钮在 paused 状态下语义不清                   | PopoverView\.swift                       | 93-103       | M-4/P2  | —/未提     | —/未提     | —      | ✅  |
-| P2-12 | resume() 中 paused 嵌套 paused 的回退逻辑                     | StateMachine.swift                       | 60-61        | C-11/P2 | P1-11/P1 | —/排除     | —      | ✅  |
-| P2-13 | OverlayManager hide() 只 orderOut 不 close              | OverlayManager.swift                     | 39-44        | —/未提    | —/未提     | P2-2/P2  | —      | ✅  |
-| P2-14 | handleWake() 只在 isPaused 时 resume                     | StateMachine.swift                       | 98-102       | —/未提    | —/未提     | P2-4/P2  | —      | ✅  |
-| P2-15 | PowerManager activityToken 类型过宽                       | PowerManager.swift                       | 4            | —/未提    | —/未提     | M5/P2    | —      | ✅  |
-| P2-16 | OverlayView @State isVisible 每次 show() 重建             | OverlayManager.swift                     | 27-29        | —/未提    | —/未提     | L11/P2   | —      | ✅  |
-| P2-17 | 缺少文档注释                                                | 项目全局                                     | —            | —/未提    | —/未提     | P2-11/P2 | —      | ✅  |
-| P2-18 | SettingsStore 变更无日志                                   | SettingsStore.swift                      | 全局           | C-15/P2 | —/未提     | P2-12/P2 | #3(补充) | ✅  |
-| P2-19 | checkAutoTransition 无自动转换原因日志                         | StateMachine.swift                       | 78-86        | —/未提    | —/未提     | L16/P2   | —      | ✅  |
-| P2-20 | MainWindowView Slider+TextField 双向绑定逻辑重复              | MainWindowView\.swift                    | 57-99        | —/未提    | —/未提     | L17/P2   | —      | ✅  |
-| P2-21 | CountdownRingView yOffset 计算冗余                        | CountdownRingView\.swift                 | 102-105      | —/未提    | —/未提     | O2/🆕    | #2(补充) | ✅  |
-| P2-22 | Info.plist 缺少 LSUIElement                             | Info.plist                               | —            | —/未提    | P2-5/🆕  | —/未提     | —      | ✅  |
-| P2-23 | MenuBarController popover contentViewController 只设置一次 | MenuBarController.swift                  | 30-32        | —/未提    | —/未提     | O3/🆕    | —      | ✅  |
-| P2-24 | StateMachine.init() 中 settings 是直接引用 shared           | StateMachine.swift                       | 14           | —/未提    | —/未提     | O4/🆕    | —      | ✅  |
-| P2-25 | SoundManager 硬编码 Glass                                | SoundManager.swift                       | 11           | —/未提    | —/未提     | L14/P2   | —      | ✅  |
-| P2-26 | Ring 颜色不实时响应 dark mode 切换                             | MenuBarController.swift                  | 124-125      | —/未提    | P1-12/P1 | —/未提     | —      | ✅  |
-| P2-27 | 应用启动即进入 focusing，无 idle 状态                            | StateMachine.swift                       | 14           | M-1/P1  | —/未提     | —/未提     | —      | ✅  |
+| #     | 问题                                                    | 文件                                       | 行号           | GLM     | DS       | Kimi     | Qwen   | 验证 | 修复状态 |
+| ----- | ----------------------------------------------------- | ---------------------------------------- | ------------ | ------- | -------- | -------- | ------ | -- | ------ |
+| P2-1  | MenuBarView\.swift 死代码                                | MenuBarView\.swift                       | 全文           | C-2/P2  | P2-6/P2  | P2-1/P2  | #8     | ✅  | ✅ 已修复 |
+| P2-2  | globalMonitor 与 .transient 行为冗余                       | MenuBarController.swift                  | 50-61        | P-1/P2  | P1-8/P1  | —/互补     | #1(两方) | ✅  | ⏸ 跳过（有争议） |
+| P2-3  | OverlayView onHide 与 OverlayManager.hide() 重复调用       | OverlayManager.swift, OverlayView\.swift | 22-23, 33-40 | P-2/P2  | —/未提     | —/未提     | —      | ✅  | ✅ 已修复 |
+| P2-4  | PopoverView disabled 条件双重否定                           | PopoverView\.swift                       | 104, 127     | P-5/P2  | P2-3/P2  | L6/P2    | #5(两方) | ✅  | ✅ 已修复 |
+| P2-5  | NSStatusItem 固定宽度 80                                  | MenuBarController.swift                  | 16           | S-8/P2  | —/排除     | —/未提     | —      | ✅  | ✅ 已修复 |
+| P2-6  | OverlayView 入场动画 2.5 秒过长                              | OverlayView\.swift                       | 55           | M-2/P2  | —/未提     | —/未提     | —      | ✅  | ⏸ 跳过（有争议） |
+| P2-7  | Color.init(hex:) 文件位置不当                               | CountdownRingView\.swift                 | 126-145      | S-5/P2  | P1-7/P1  | L8/P2    | #6(两方) | ✅  | ✅ 已修复 |
+| P2-8  | Color.init(hex:) 非法输入处理不完整                            | CountdownRingView\.swift                 | 126-145      | S-2/P2  | —/未提     | M4/P2    | #7(两方) | ✅  | ✅ 已修复 |
+| P2-9  | SettingsStore hasLaunchedBefore 读写风格不统一               | SettingsStore.swift                      | 48, 52       | S-4/P2  | P1-9/P1  | —/提及     | #8(两方) | ✅  | ✅ 已修复 |
+| P2-10 | showMainWindow 两个路径代码重复                               | AppDelegate.swift                        | 64-100       | M-5/P2  | P2-2/P2  | L7/P2    | #9(两方) | ✅  | ✅ 已修复 |
+| P2-11 | PopoverView 中"休息"按钮在 paused 状态下语义不清                   | PopoverView\.swift                       | 93-103       | M-4/P2  | —/未提     | —/未提     | —      | ✅  | ✅ 已修复 |
+| P2-12 | resume() 中 paused 嵌套 paused 的回退逻辑                     | StateMachine.swift                       | 60-61        | C-11/P2 | P1-11/P1 | —/排除     | —      | ✅  | ✅ 已修复 |
+| P2-13 | OverlayManager hide() 只 orderOut 不 close              | OverlayManager.swift                     | 39-44        | —/未提    | —/未提     | P2-2/P2  | —      | ✅  | ✅ 已修复 |
+| P2-14 | handleWake() 只在 isPaused 时 resume                     | StateMachine.swift                       | 98-102       | —/未提    | —/未提     | P2-4/P2  | —      | ✅  | ⏸ 跳过（有争议） |
+| P2-15 | PowerManager activityToken 类型过宽                       | PowerManager.swift                       | 4            | —/未提    | —/未提     | M5/P2    | —      | ✅  | ⏸ 跳过（SDK 限制） |
+| P2-16 | OverlayView @State isVisible 每次 show() 重建             | OverlayManager.swift                     | 27-29        | —/未提    | —/未提     | L11/P2   | —      | ✅  | ✅ 已修复 |
+| P2-17 | 缺少文档注释                                                | 项目全局                                     | —            | —/未提    | —/未提     | P2-11/P2 | —      | ✅  | ✅ 已修复 |
+| P2-18 | SettingsStore 变更无日志                                   | SettingsStore.swift                      | 全局           | C-15/P2 | —/未提     | P2-12/P2 | #3(补充) | ✅  | ✅ 已修复 |
+| P2-19 | checkAutoTransition 无自动转换原因日志                         | StateMachine.swift                       | 78-86        | —/未提    | —/未提     | L16/P2   | —      | ✅  | ✅ 已修复 |
+| P2-20 | MainWindowView Slider+TextField 双向绑定逻辑重复              | MainWindowView\.swift                    | 57-99        | —/未提    | —/未提     | L17/P2   | —      | ✅  | ✅ 已修复 |
+| P2-21 | CountdownRingView yOffset 计算冗余                        | CountdownRingView\.swift                 | 102-105      | —/未提    | —/未提     | O2/🆕    | #2(补充) | ✅  | ✅ 已修复 |
+| P2-22 | Info.plist 缺少 LSUIElement                             | Info.plist                               | —            | —/未提    | P2-5/🆕  | —/未提     | —      | ✅  | ⏸ 跳过（有争议） |
+| P2-23 | MenuBarController popover contentViewController 只设置一次 | MenuBarController.swift                  | 30-32        | —/未提    | —/未提     | O3/🆕    | —      | ✅  | ✅ 已修复 |
+| P2-24 | StateMachine.init() 中 settings 是直接引用 shared           | StateMachine.swift                       | 14           | —/未提    | —/未提     | O4/🆕    | —      | ✅  | ✅ 已修复 |
+| P2-25 | SoundManager 硬编码 Glass                                | SoundManager.swift                       | 11           | —/未提    | —/未提     | L14/P2   | —      | ✅  | ✅ 已修复 |
+| P2-26 | Ring 颜色不实时响应 dark mode 切换                             | MenuBarController.swift                  | 124-125      | —/未提    | P1-12/P1 | —/未提     | —      | ✅  | ✅ 已修复 |
+| P2-27 | 应用启动即进入 focusing，无 idle 状态                            | StateMachine.swift                       | 14           | M-1/P1  | —/未提     | —/未提     | —      | ✅  | ⏸ 跳过（有争议） |
 
 ***
 
@@ -120,7 +120,7 @@
 
 ## 四、P0 详细修复方案
 
-### P0-1：OverlayManager.show() 中 stateMachine 强制解包
+### P0-1：OverlayManager.show() 中 stateMachine 强制解包 ✅已修复
 
 #### 问题详细描述
 
@@ -168,7 +168,7 @@
 
 ## 五、P1 详细修复方案
 
-### P1-1：PopoverView @State keepAwake 与 SettingsStore 不同步
+### P1-1：PopoverView @State keepAwake 与 SettingsStore 不同步 ✅已修复
 
 #### 问题详细描述
 
@@ -223,7 +223,7 @@
 
 ***
 
-### P1-2：View 直接修改 StateMachine/SettingsStore/PowerManager
+### P1-2：View 直接修改 StateMachine/SettingsStore/PowerManager ✅已修复
 
 #### 问题详细描述
 
@@ -277,7 +277,7 @@
 
 ***
 
-### P1-3：StateMachine 持有 5 个子模块（God Object）
+### P1-3：StateMachine 持有 5 个子模块（God Object）✅已修复
 
 #### 问题详细描述
 
@@ -331,11 +331,11 @@ StateMachine 承担了两个职责：
 
 ### 【GLM-5.1】- 需改进 ⚠️
 
-方案提供两种路径但未明确推荐。对于本项目规模（~1000 行），方案 1（AppCoordinator）过度工程化，应明确推荐方案 2（提取 handleSideEffects(for:)）作为首选：将 transition() 中的 switch 副作用逻辑提取为独立方法，StateMachine 保持当前持有子模块的结构不变，仅降低 transition() 复杂度。方案 1 可作为未来扩展选项。
+方案提供两种路径但未明确推荐。对于本项目规模（\~1000 行），方案 1（AppCoordinator）过度工程化，应明确推荐方案 2（提取 handleSideEffects(for:)）作为首选：将 transition() 中的 switch 副作用逻辑提取为独立方法，StateMachine 保持当前持有子模块的结构不变，仅降低 transition() 复杂度。方案 1 可作为未来扩展选项。
 
 ***
 
-### P1-4：Timer 驱动 checkAutoTransition 在 UI 层
+### P1-4：Timer 驱动 checkAutoTransition 在 UI 层 ✅已修复
 
 #### 问题详细描述
 
@@ -386,11 +386,11 @@ StateMachine 承担了两个职责：
 
 ### 【GLM-5.1】- 需改进 ⚠️
 
-方案未提及 Timer 回调中的内存管理。将 Timer 移入 StateMachine 后，Timer.scheduledTimer 的回调必须使用 [weak self] 避免循环引用（Timer 强引用 target，StateMachine 持有 Timer）。建议在技术实现方法中补充：`Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in self?.checkAutoTransition() }`。
+方案未提及 Timer 回调中的内存管理。将 Timer 移入 StateMachine 后，Timer.scheduledTimer 的回调必须使用 \[weak self] 避免循环引用（Timer 强引用 target，StateMachine 持有 Timer）。建议在技术实现方法中补充：`Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in self?.checkAutoTransition() }`。
 
 ***
 
-### P1-5：时间格式化逻辑重复 4 处
+### P1-5：时间格式化逻辑重复 4 处 ✅已修复
 
 #### 问题详细描述
 
@@ -439,7 +439,7 @@ StateMachine 承担了两个职责：
 
 ***
 
-### P1-6：AppDelegate 窗口关闭双重处理
+### P1-6：AppDelegate 窗口关闭双重处理 ⚠️部分修复
 
 #### 问题详细描述
 
@@ -492,7 +492,7 @@ AppDelegate 同时使用了两种机制监听窗口关闭事件：
 
 ***
 
-### P1-7：MenuBarController 职责过重（含 drawRingImage）
+### P1-7：MenuBarController 职责过重（含 drawRingImage）✅已修复
 
 #### 问题详细描述
 
@@ -543,7 +543,7 @@ MenuBarController 是典型的"控制器膨胀"问题。在 macOS MenuBar 应用
 
 ***
 
-### P1-8：FocusApp.swift Settings scene 是空壳
+### P1-8：FocusApp.swift Settings scene 是空壳 ✅已修复
 
 #### 问题详细描述
 
@@ -591,7 +591,7 @@ SwiftUI 的 `Settings` scene 会自动在应用菜单中添加"设置…"菜单�
 
 ***
 
-### P1-9：OverlayView 跳过按钮应立即触发状态变更
+### P1-9：OverlayView 跳过按钮应立即触发状态变更 ✅已修复
 
 #### 问题详细描述
 
@@ -696,7 +696,7 @@ SwiftUI 的 `Settings` scene 会自动在应用菜单中添加"设置…"菜单�
 
 ***
 
-### P1-11：transition() 应改为 private
+### P1-11：transition() 应改为 private ✅已修复
 
 #### 问题详细描述
 
@@ -744,7 +744,7 @@ Swift 的默认访问控制是 `internal`，对于状态机这类需要严格控
 
 ***
 
-### P1-12：SettingsStore 验证逻辑在 UI 层而非 Model 层
+### P1-12：SettingsStore 验证逻辑在 UI 层而非 Model 层 ✅已修复
 
 #### 问题详细描述
 
@@ -827,6 +827,7 @@ Swift 的默认访问控制是 `internal`，对于状态机这类需要严格控
 ### 【Kimi-K2.6】- 需改进 ⚠️
 
 经源码复核，globalMonitor 不能完全移除：
+
 1. `.transient` 在 macOS 中处理的是同一应用内的失焦关闭（如点击本应用其他窗口），不处理跨应用点击
 2. `addGlobalMonitorForEvents` 监听的是全局鼠标事件，能检测用户点击其他应用窗口，这是 `.transient` 无法覆盖的场景
 3. 当前代码中 globalMonitor 的关闭逻辑（第55-58行）还会调用 `removeGlobalMonitor()` 和记录日志，这是 `.transient` 不会提供的
@@ -869,7 +870,7 @@ Swift 的默认访问控制是 `internal`，对于状态机这类需要严格控
 
 ### 【GLM-5.1】- 赞同✅
 
----
+***
 
 ### P2-5：NSStatusItem 固定宽度 80
 
@@ -887,9 +888,9 @@ Swift 的默认访问控制是 `internal`，对于状态机这类需要严格控
 
 ### 【GLM-5.1】- 赞同✅
 
----
+***
 
-### P2-6：OverlayView 入场动画 2.5 秒过长
+### P2-6：OverlayView 入场动画 2.5 秒过长（无需修复，手动确定）
 
 **问题详细描述**：`.animation(.easeInOut(duration: 2.5), value: isVisible)` 的 2.5 秒淡入动画在休息开始时造成明显延迟。
 
@@ -899,13 +900,13 @@ Swift 的默认访问控制是 `internal`，对于状态机这类需要严格控
 
 **验证方法**：休息开始时 overlay 在 1 秒内完全显示。
 
-### 【Qwen3.6-Plus】- 赞同✅
+### 【Qwen3.6-Plus】- 不赞同
 
-### 【Kimi-K2.6】- 赞同✅
+### 【Kimi-K2.6】- 不赞同
 
-### 【GLM-5.1】- 赞同✅
+### 【GLM-5.1】- 不赞同
 
----
+***
 
 ### P2-7：Color.init(hex:) 文件位置不当
 
@@ -1283,7 +1284,7 @@ Kimi 的质疑合理。LSUIElement = YES 是不可逆的运行时行为，设置
 
 ***
 
-### P2-27：应用启动即进入 focusing，无 idle 状态
+### P2-27：应用启动即进入 focusing，无 idle 状态（无需修复，手动确认）
 
 **问题详细描述**：`init()` 中直接设置 `currentState = .focusing(endTime: Date.now + settings.focusDuration)`，应用启动即开始倒计时，用户无法选择何时开始。
 
@@ -1300,6 +1301,7 @@ Kimi 的质疑合理。LSUIElement = YES 是不可逆的运行时行为，设置
 这是产品设计选择，不是技术缺陷。如果用户期望"打开即用"，添加 idle 状态会降低体验。建议作为可选设置项而非强制修改。
 
 ### 【DeepSeek-V4-Pro】- 赞同✅
+
 Kimi 的开机「打开即用」观点合理。修复方案已正确表述为「添加设置项让用户选择」，非强制修改，可作为 P2 可选增强。
 
 ### 【GLM-5.1】- 赞同✅
@@ -1401,31 +1403,31 @@ Kimi 的开机「打开即用」观点合理。修复方案已正确表述为「
 
 ### 第一阶段：立即修复（P0）
 
-| #    | 问题                          | 预计工作量 |
-| ---- | --------------------------- | ----- |
-| P0-1 | OverlayManager force unwrap | 5 分钟  |
+| #    | 问题                          | 预计工作量 | 状态      |
+| ---- | --------------------------- | ----- | ------- |
+| P0-1 | OverlayManager force unwrap | 5 分钟  | ✅ 已修复  |
 
 ### 第二阶段：短期修复（P1 — 功能缺陷）
 
-| #     | 问题                               | 预计工作量 |
-| ----- | -------------------------------- | ----- |
-| P1-1  | PopoverView @State keepAwake 不同步 | 15 分钟 |
-| P1-6  | AppDelegate 双重处理                 | 15 分钟 |
-| P1-8  | FocusApp Settings 空壳             | 30 分钟 |
-| P1-9  | OverlayView 跳过按钮延迟               | 15 分钟 |
-| P1-11 | transition() 改为 private          | 5 分钟  |
-| P1-12 | SettingsStore 验证逻辑               | 30 分钟 |
+| #     | 问题                               | 预计工作量 | 状态        |
+| ----- | -------------------------------- | ----- | --------- |
+| P1-1  | PopoverView @State keepAwake 不同步 | 15 分钟 | ✅ 已修复    |
+| P1-6  | AppDelegate 双重处理                 | 15 分钟 | ⚠️ 部分修复  |
+| P1-8  | FocusApp Settings 空壳             | 30 分钟 | ✅ 已修复    |
+| P1-9  | OverlayView 跳过按钮延迟               | 15 分钟 | ✅ 已修复    |
+| P1-11 | transition() 改为 private          | 5 分钟  | ✅ 已修复    |
+| P1-12 | SettingsStore 验证逻辑               | 30 分钟 | ✅ 已修复    |
 
 ### 第三阶段：短期修复（P1 — 架构改进）
 
-| #     | 问题                                      | 预计工作量  |
-| ----- | --------------------------------------- | ------ |
-| P1-2  | View 直接修改核心逻辑（引入 ViewModel）             | 2-4 小时 |
-| P1-3  | StateMachine God Object（引入 Coordinator） | 4-8 小时 |
-| P1-4  | Timer 移入核心层                             | 1-2 小时 |
-| P1-5  | 时间格式化提取                                 | 30 分钟  |
-| P1-7  | MenuBarController 职责拆分                  | 1-2 小时 |
-| P1-10 | 添加单元测试                                  | 2-4 小时 |
+| #     | 问题                                      | 预计工作量  | 状态     |
+| ----- | --------------------------------------- | ------ | ------ |
+| P1-2  | View 直接修改核心逻辑（引入 ViewModel）             | 2-4 小时 | ✅ 已修复 |
+| P1-3  | StateMachine God Object（引入 Coordinator） | 4-8 小时 | ✅ 已修复 |
+| P1-4  | Timer 移入核心层                             | 1-2 小时 | ✅ 已修复 |
+| P1-5  | 时间格式化提取                                 | 30 分钟  | ✅ 已修复 |
+| P1-7  | MenuBarController 职责拆分                  | 1-2 小时 | ✅ 已修复 |
+| P1-10 | 添加单元测试                                  | 2-4 小时 | 未修复    |
 
 ### 第四阶段：后续迭代（P2）
 

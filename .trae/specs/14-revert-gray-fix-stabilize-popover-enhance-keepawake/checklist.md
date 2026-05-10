@@ -1,0 +1,5 @@
+- [x] needsLayout + layoutSubtreeIfNeeded 代码已移除
+- [x] Popover 失焦时不变暗（.transient 行为会自动关闭 popover）
+- [x] Popover 位置不随倒计时变化位移（固定宽度 90pt）
+- [x] 常亮按钮有明显的视觉反馈（圆形背景 + 缩放动画）
+- [x] 项目编译零错误

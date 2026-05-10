@@ -1,13 +1,52 @@
 import SwiftUI
 
+struct DurationSettingSection: View {
+    let title: String
+    @Binding var duration: TimeInterval
+    let sliderRange: ClosedRange<Double>
+    let sliderStep: Double
+    let unitLabel: String
+    let displayValueFromDuration: (TimeInterval) -> Int
+    let durationFromDisplayValue: (Int) -> TimeInterval
+    let clampDisplayValue: (Int) -> Int
+    @State private var textInput: String = ""
+
+    var body: some View {
+        Section(title) {
+            HStack {
+                Slider(value: $duration, in: sliderRange, step: sliderStep) {
+                    Text("\(displayValueFromDuration(duration))").monospacedDigit() + Text(" \(unitLabel)")
+                }
+                .onChange(of: duration) {
+                    textInput = "\(displayValueFromDuration(duration))"
+                }
+                TextField("", text: $textInput)
+                    .textFieldStyle(.roundedBorder)
+                    .frame(width: 50)
+                    .onSubmit {
+                        if let value = Int(textInput) {
+                            let clamped = clampDisplayValue(value)
+                            duration = durationFromDisplayValue(clamped)
+                            textInput = "\(clamped)"
+                        } else {
+                            textInput = "\(displayValueFromDuration(duration))"
+                        }
+                    }
+                Text(unitLabel)
+            }
+        }
+        .onAppear {
+            textInput = "\(displayValueFromDuration(duration))"
+        }
+    }
+}
+
 struct MainWindowView: View {
-    let stateMachine: StateMachine
+    let viewModel: FocusViewModel
     @Bindable var settings = SettingsStore.shared
-    @State private var focusMinutesText: String = ""
-    @State private var breakSecondsText: String = ""
 
     private var stateDebugText: String {
-        switch stateMachine.currentState {
+        switch viewModel.stateMachine.currentState {
         case .focusing(let endTime):
             return "专注中 (结束: \(endTime.formatted()))"
         case .resting(let endTime):
@@ -18,7 +57,7 @@ struct MainWindowView: View {
     }
 
     private var stateIcon: String {
-        switch stateMachine.currentState {
+        switch viewModel.stateMachine.currentState {
         case .focusing:
             return "brain.head.profile"
         case .resting:
@@ -29,9 +68,7 @@ struct MainWindowView: View {
     }
 
     private func formatRemaining(_ seconds: TimeInterval) -> String {
-        let mins = Int(seconds) / 60
-        let secs = Int(seconds) % 60
-        return String(format: "%02d:%02d", mins, secs)
+        TimeFormatter.formatRemaining(seconds)
     }
 
     var body: some View {
@@ -51,68 +88,38 @@ struct MainWindowView: View {
 
     private var generalTab: some View {
         Form {
-            Section("⏱ 专注时长") {
-                HStack {
-                    Slider(value: $settings.focusDuration, in: 60...3600, step: 60) {
-                        Text("\(Int(settings.focusDuration / 60))").monospacedDigit() + Text(" 分钟")
-                    }
-                    .onChange(of: settings.focusDuration) {
-                        focusMinutesText = "\(Int(settings.focusDuration / 60))"
-                    }
-                    TextField("", text: $focusMinutesText)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 50)
-                        .onSubmit {
-                            if let value = Int(focusMinutesText) {
-                                let clamped = min(max(value, 1), 60)
-                                settings.focusDuration = Double(clamped * 60)
-                                focusMinutesText = "\(clamped)"
-                            } else {
-                                focusMinutesText = "\(Int(settings.focusDuration / 60))"
-                            }
-                        }
-                    Text("分钟")
-                }
-            }
+            DurationSettingSection(
+                title: "⏱ 专注时长",
+                duration: $settings.focusDuration,
+                sliderRange: 60...3600,
+                sliderStep: 60,
+                unitLabel: "分钟",
+                displayValueFromDuration: { Int($0 / 60) },
+                durationFromDisplayValue: { Double($0 * 60) },
+                clampDisplayValue: { min(max($0, 1), 60) }
+            )
 
-            Section("☕ 休息时长") {
-                HStack {
-                    Slider(value: $settings.breakDuration, in: 5...300, step: 5) {
-                        Text("\(Int(settings.breakDuration))").monospacedDigit() + Text(" 秒")
-                    }
-                    .onChange(of: settings.breakDuration) {
-                        breakSecondsText = "\(Int(settings.breakDuration))"
-                    }
-                    TextField("", text: $breakSecondsText)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 50)
-                        .onSubmit {
-                            if let value = Int(breakSecondsText) {
-                                let clamped = min(max(value, 5), 300)
-                                settings.breakDuration = Double(clamped)
-                                breakSecondsText = "\(clamped)"
-                            } else {
-                                breakSecondsText = "\(Int(settings.breakDuration))"
-                            }
-                        }
-                    Text("秒")
-                }
-            }
+            DurationSettingSection(
+                title: "☕ 休息时长",
+                duration: $settings.breakDuration,
+                sliderRange: 5...300,
+                sliderStep: 5,
+                unitLabel: "秒",
+                displayValueFromDuration: { Int($0) },
+                durationFromDisplayValue: { Double($0) },
+                clampDisplayValue: { min(max($0, 5), 300) }
+            )
 
             Section("⚙️ 行为") {
                 Toggle("保持屏幕常亮", isOn: $settings.keepAwake)
                     .onChange(of: settings.keepAwake) {
-                        stateMachine.powerManager.update(keepAwake: settings.keepAwake)
+                        viewModel.updateKeepAwake(settings.keepAwake)
                     }
 
                 Toggle("休息结束提示音", isOn: $settings.soundEnabled)
             }
         }
         .formStyle(.grouped)
-        .onAppear {
-            focusMinutesText = "\(Int(settings.focusDuration / 60))"
-            breakSecondsText = "\(Int(settings.breakDuration))"
-        }
     }
 
     private var displayTab: some View {
@@ -127,7 +134,7 @@ struct MainWindowView: View {
 
     private var debugTab: some View {
         TimelineView(.periodic(from: .now, by: 1)) { _ in
-            let remaining = stateMachine.timerEngine.remainingTime(for: stateMachine.currentState)
+            let remaining = viewModel.stateMachine.timerEngine.remainingTime(for: viewModel.stateMachine.currentState)
 
             Form {
                 Section("状态") {

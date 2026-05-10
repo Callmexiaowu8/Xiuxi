@@ -3,7 +3,6 @@ import SwiftUI
 struct OverlayView: View {
     let stateMachine: StateMachine
     let onSkip: () -> Void
-    let onHide: () -> Void
     let animateIn: Bool
     @State private var isVisible = false
 
@@ -23,9 +22,7 @@ struct OverlayView: View {
 
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
                     let remaining = stateMachine.timerEngine.remainingTime(for: stateMachine.currentState)
-                    let minutes = Int(remaining) / 60
-                    let seconds = Int(remaining) % 60
-                    Text(String(format: "%02d:%02d", minutes, seconds))
+                    Text(TimeFormatter.formatRemaining(remaining))
                         .font(.system(size: 72, weight: .thin, design: .monospaced))
                         .foregroundColor(.white.opacity(0.9))
                 }
@@ -36,7 +33,6 @@ struct OverlayView: View {
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                         onSkip()
-                        onHide()
                     }
                 }) {
                     Text("跳过休息")

@@ -1,19 +1,16 @@
 import SwiftUI
 
 struct PopoverView: View {
-    let stateMachine: StateMachine
+    let viewModel: FocusViewModel
 
-    @State private var keepAwake: Bool = SettingsStore.shared.keepAwake
+    @Bindable var settings = SettingsStore.shared
 
     private var remainingText: String {
-        let remaining = stateMachine.timerEngine.remainingTime(for: stateMachine.currentState)
-        let minutes = Int(remaining) / 60
-        let seconds = Int(remaining) % 60
-        return String(format: "%02d:%02d", minutes, seconds)
+        TimeFormatter.formatRemaining(viewModel.stateMachine.timerEngine.remainingTime(for: viewModel.stateMachine.currentState))
     }
 
     private var subtitleText: String? {
-        switch stateMachine.currentState {
+        switch viewModel.stateMachine.currentState {
         case .focusing: return "保持专注"
         case .resting: return "休息中"
         case .paused: return "已暂停"
@@ -21,8 +18,8 @@ struct PopoverView: View {
     }
 
     private var ringProgress: Double {
-        let remaining = stateMachine.timerEngine.remainingTime(for: stateMachine.currentState)
-        let total = stateMachine.timerEngine.duration(for: stateMachine.currentState)
+        let remaining = viewModel.stateMachine.timerEngine.remainingTime(for: viewModel.stateMachine.currentState)
+        let total = viewModel.stateMachine.timerEngine.duration(for: viewModel.stateMachine.currentState)
         guard total > 0 else { return 0 }
         return max(0, min(1, remaining / total))
     }
@@ -31,16 +28,26 @@ struct PopoverView: View {
         VStack(spacing: 0) {
             HStack {
                 Button {
-                    keepAwake.toggle()
-                    SettingsStore.shared.keepAwake = keepAwake
-                    stateMachine.powerManager.update(keepAwake: keepAwake)
+                    withAnimation(.easeInOut(duration: 0.15)) {
+                        viewModel.toggleKeepAwake()
+                    }
                 } label: {
-                    Image(systemName: keepAwake ? "sun.max" : "sun.min")
-                        .font(.system(size: 18))
-                        .foregroundColor(keepAwake ? .accentColor : .secondary)
+                    Image(systemName: settings.keepAwake ? "sun.max" : "sun.min")
+                        .font(.system(size: 16))
+                        .foregroundColor(settings.keepAwake ? .white : .secondary)
                         .frame(width: 32, height: 32)
+                        .background(
+                            Circle()
+                                .fill(settings.keepAwake ? Color.accentColor : Color.clear)
+                        )
+                        .overlay(
+                            Circle()
+                                .strokeBorder(settings.keepAwake ? Color.clear : Color.secondary.opacity(0.3), lineWidth: 1)
+                        )
                 }
                 .buttonStyle(.plain)
+                .scaleEffect(settings.keepAwake ? 1.0 : 0.9)
+                .animation(.easeInOut(duration: 0.15), value: settings.keepAwake)
 
                 Spacer()
 
@@ -72,16 +79,16 @@ struct PopoverView: View {
 
             VStack(spacing: 4) {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
-                    CountdownRingView(progress: ringProgress, timeText: remainingText, subtitle: subtitleText)
+                    CountdownRingView(progress: ringProgress, timeText: remainingText, subtitle: subtitleText, isPaused: viewModel.stateMachine.currentState.isPaused)
                         .frame(width: 200, height: 200)
                 }
             }
             .padding(.vertical, 8)
 
             HStack(spacing: 12) {
-                if stateMachine.currentState.isPaused {
+                if viewModel.stateMachine.currentState.isPaused {
                     Button {
-                        stateMachine.resume()
+                        viewModel.resume()
                     } label: {
                         Label("继续", systemImage: "play.fill")
                             .frame(maxWidth: .infinity)
@@ -92,7 +99,7 @@ struct PopoverView: View {
                     .frame(height: 48)
 
                     Button {
-                        stateMachine.triggerBreakNow()
+                        viewModel.triggerBreakNow()
                     } label: {
                         Label("休息", systemImage: "cup.and.saucer.fill")
                             .frame(maxWidth: .infinity)
@@ -101,10 +108,10 @@ struct PopoverView: View {
                     .tint(.blue)
                     .controlSize(.large)
                     .frame(height: 48)
-                    .disabled(!stateMachine.currentState.isFocusing && !stateMachine.currentState.isPaused)
+                    .disabled(viewModel.stateMachine.currentState.isResting)
                 } else {
                     Button {
-                        stateMachine.pause()
+                        viewModel.pause()
                     } label: {
                         Label("暂停", systemImage: "pause.fill")
                             .frame(maxWidth: .infinity)
@@ -115,7 +122,7 @@ struct PopoverView: View {
                     .frame(height: 48)
 
                     Button {
-                        stateMachine.triggerBreakNow()
+                        viewModel.triggerBreakNow()
                     } label: {
                         Label("休息", systemImage: "cup.and.saucer.fill")
                             .frame(maxWidth: .infinity)
@@ -124,7 +131,7 @@ struct PopoverView: View {
                     .tint(.blue)
                     .controlSize(.large)
                     .frame(height: 48)
-                    .disabled(!stateMachine.currentState.isFocusing && !stateMachine.currentState.isPaused)
+                    .disabled(viewModel.stateMachine.currentState.isResting)
                 }
             }
             .padding(.horizontal, 16)
